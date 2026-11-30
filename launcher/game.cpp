@@ -114,6 +114,7 @@ bool LaunchGame(const GameOptions& o, wxString& error) {
     }
     if (!o.car.empty()) args.insert(args.end(), {"--car", o.car});
     if (!o.opponent.empty()) args.insert(args.end(), {"--opponent", o.opponent});
+    if (!o.keys.empty()) args.insert(args.end(), {"--keys", o.keys});
     if (!o.startStage.empty())
         args.insert(args.end(), {"--start", o.startStage, "--race", o.againstOpponent ? "opponent" : "clock"});
 

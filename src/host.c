@@ -6,6 +6,8 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "enhanced/enhanced.h"   /* ENH: key bindings */
+
 static void (*toggle_fn)(void);             /* ENH: F9 (host_set_toggle_key) */
 void host_set_toggle_key(void (*fn)(void)) { toggle_fn = fn; }
 
@@ -597,6 +599,36 @@ static u8 xt_scan(SDL_Scancode sc)
     }
 }
 
+/* ENH: key bindings. The key of an SDL key for enh_key_map: its XT code, ENH_KEY_GREY for the grey keys the
+ * game can't tell from their keypad twins (or from the left Ctrl / Alt). */
+static u16 bound_key(SDL_Scancode sc)
+{
+    u16 x = xt_scan(sc);
+    switch (sc) {
+    case SDL_SCANCODE_KP_ENTER: case SDL_SCANCODE_RCTRL: case SDL_SCANCODE_KP_DIVIDE: case SDL_SCANCODE_RALT:
+    case SDL_SCANCODE_HOME: case SDL_SCANCODE_UP: case SDL_SCANCODE_PAGEUP: case SDL_SCANCODE_LEFT:
+    case SDL_SCANCODE_RIGHT: case SDL_SCANCODE_END: case SDL_SCANCODE_DOWN: case SDL_SCANCODE_PAGEDOWN:
+    case SDL_SCANCODE_INSERT: case SDL_SCANCODE_DELETE:
+        return x ? (u16)(x | ENH_KEY_GREY) : 0;
+    default:
+        return x;
+    }
+}
+
+/* A key going down or up to the game's INT 9 handler, through the key bindings (ENH). */
+static void scan_key(SDL_Scancode sc, bool down)
+{
+    u16 x = bound_key(sc);
+    if (!x || !scan_handler) return;
+    u16 mapped[16];
+    int m = enh_key_map(x, down, mapped);
+    if (m < 0) {
+        scan_handler((u8)(down ? (x & 0x7F) : (x & 0x7F) | 0x80));
+        return;
+    }
+    for (int i = 0; i < m; i++) scan_handler((u8)mapped[i]);   /* no E0 prefix: the game has none */
+}
+
 static void process_events(void)
 {
     SDL_Event ev;
@@ -618,13 +650,11 @@ static void process_events(void)
             }
             u16 key = bios_key(ev.key.key, ev.key.scancode, ev.key.mod);
             if (key) kbd_push(key);
-            u8 xt = xt_scan(ev.key.scancode);
-            if (xt && scan_handler) scan_handler(xt);
+            scan_key(ev.key.scancode, true);
             break;
         }
         case SDL_EVENT_KEY_UP: {
-            u8 xt = xt_scan(ev.key.scancode);
-            if (xt && scan_handler) scan_handler((u8)(xt | 0x80));
+            scan_key(ev.key.scancode, false);
             break;
         }
         case SDL_EVENT_WINDOW_PIXEL_SIZE_CHANGED:     /* Alt+Enter, resizing, a static picture: redraw it */

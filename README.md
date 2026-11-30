@@ -52,6 +52,7 @@ Add `-DTD2_LAUNCHER=ON` to the first command to also build `TD2 Enhanced.exe`, t
 | `--race clock\|opponent` | With `--start`: race against the clock (default) or the opponent |
 | `--car CODE`, `--opponent CODE` | Your car / the opponent's car by its code in `CARS.DAT` (e.g. `F40`, `P959`), as if chosen in the menu |
 | `--frame-rate FPS` | Drawing rate while driving (default 60, `0` = unpaced) |
+| `--keys NAME=CODE,...` | Key bindings from the launcher: the actions not on their own keys, e.g. `accelerate=0x11` (XT scancode; 0x100 = grey key, 0x1000 Shift, 0x2000 Ctrl, 0x4000 Alt; 0 = no key). Applied while driving |
 | `--sim-ticks N` | Game speed: timer ticks per simulation step (default 7; the original: 10; 3–20). Fewer is faster: every car, the traffic and the police; the race clock stays in real seconds |
 | `--classic` | Original road renderer at the original 15 fps, for comparison |
 | `--check` | Verify that `TD2EGA.EXE` loads, then exit without opening a window |
@@ -60,8 +61,9 @@ Add `-DTD2_LAUNCHER=ON` to the first command to also build `TD2 Enhanced.exe`, t
 
 Alt+Enter toggles fullscreen. A connected gamepad acts as the joystick (Ctrl-J to calibrate / enable).
 
-`TD2 Enhanced.exe` (the launcher, see `launcher/README.md`) sets all of this in a window: the game folder, a race
-started at once on a chosen stage and car, and the options.
+`TD2 Enhanced.exe` (the launcher, see `launcher/README.md`) sets all of this in a window: the game folder on
+its main page, and under its **Game settings** menu a race started at once on a chosen stage and car (Start), the
+options (Options), the window and the enhanced road view (Graphics) and the key bindings.
 
 **Reporting a place on the track:** press F9 (or start with `--show-position on`) and the top left corner of
 the road view shows e.g. `CCC0 790 X160`: the scenery and stage (`CCC0`), the road unit (`790`) and the car's
@@ -94,6 +96,9 @@ with `TD2_ENH_STAGE=CCC0 TD2_ENH_START=790` (the attract mode starts there).
 * Arrow keys / numeric keypad: steer, accelerate, brake; shifting as in the original.
 * Esc: quit the current drive or menu.
 * Ctrl-P pause, Ctrl-X exit to DOS, Ctrl-S sound, Ctrl-Q music, Ctrl-K keyboard, Ctrl-J joystick.
+* Key bindings: the driving keys (arrows, Space, O, D) and Ctrl-P / S / Q / J / K can be changed in the
+  launcher (**Game settings > Key bindings**, `--keys`). The game is sent its own key for each, so it plays the
+  same; the menus and prompts keep the original keys. Without `--keys` nothing changes.
 
 ## Changes from original
 

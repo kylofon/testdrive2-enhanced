@@ -3,7 +3,7 @@
  * usage: testdrive2-enhanced [--game-dir DIR] [--scale N] [--res-scale N] [--draw-distance N]
  *                            [--frame-rate FPS] [--sim-ticks N] [--sprite-detail max|auto] [--valley on|off]
  *                            [--show-position on|off] [--enhanced-road on|off] [--enhanced-sides on|off]
- *                            [--mix-cars on|off]
+ *                            [--mix-cars on|off] [--keys NAME=CODE,...]
  *                            [--start STAGE|default] [--race clock|opponent] [--car CODE] [--opponent CODE]
  *                            [--classic] [--check] [--viewer STAGE [--viewer-start UNIT]]
  *   --game-dir      folder with the original game files (default: "Game" in the working directory)
@@ -27,6 +27,8 @@
  *                   without the intro, the menus and the difficulty screen; then the game goes on as usual
  *   --race          with --start: clock (default) or opponent
  *   --car, --opponent  the player's / the opponent's car by its CARS.DAT code (e.g. F40), as if chosen in the menu
+ *   --keys          ENH: key bindings, "name=code,..." for the actions not on their default keys (the launcher's
+ *                   Game settings > Key bindings; enhanced/enh_keys.c), applied while driving
  *   --classic       ENH: original renderer at the original 15 fps (for comparison)
  *   --check         load and verify the original executable, print a summary and exit (no window)
  *   --viewer        ENH: map viewer: fly along a stage (e.g. CCC0, TDS21, EC_5: scenery code and stage digit)
@@ -50,7 +52,7 @@
 
 static const char USAGE[] = "usage: %s [--game-dir DIR] [--scale N] [--res-scale N] [--draw-distance N] "
                             "[--frame-rate FPS] [--sim-ticks N] [--sprite-detail max|auto] [--valley on|off] [--show-position on|off] "
-                            "[--enhanced-road on|off] [--enhanced-sides on|off] [--mix-cars on|off] [--start STAGE|default] "
+                            "[--enhanced-road on|off] [--enhanced-sides on|off] [--mix-cars on|off] [--keys NAME=CODE,...] [--start STAGE|default] "
                             "[--race clock|opponent] [--car CODE] [--opponent CODE] "
                             "[--classic] [--check] [--viewer STAGE [--viewer-start UNIT]]\n";
 
@@ -89,6 +91,13 @@ int main(int argc, char **argv)
         else if (!strcmp(argv[i], "--race") && i + 1 < argc && !strcmp(argv[i + 1], "opponent")) { flow_start_mode = 1; i++; }
         else if (!strcmp(argv[i], "--car") && i + 1 < argc) flow_start_car = argv[++i];
         else if (!strcmp(argv[i], "--opponent") && i + 1 < argc) flow_start_opp = argv[++i];
+        else if (!strcmp(argv[i], "--keys") && i + 1 < argc) {
+            if (!enh_keys_parse(argv[++i])) {
+                fprintf(stderr, "bad --keys list: %s\n", argv[i]);
+                fprintf(stderr, USAGE, argv[0]);
+                return 2;
+            }
+        }
         else if (!strcmp(argv[i], "--classic")) classic = true;
         else if (!strcmp(argv[i], "--check")) check = true;
         else if (!strcmp(argv[i], "--viewer") && i + 1 < argc) enh_viewer_stage = argv[++i];

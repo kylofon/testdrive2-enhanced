@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.4.0 (2026-11-30)
+
+### Launcher
+
+- Game settings > Key bindings: change the driving keys (accelerate, brake, steer, shift, gate shifting, the
+  gear gate) and Ctrl-P / S / Q / J / K; handed to the game with `--keys`, applied while driving. Without it
+  the keys are the original's.
+- The window shows only the game files and Play; Start, Options, Graphics and Key bindings are pages under the
+  Game settings menu, each with Apply and Cancel. Graphics holds the window size, resolution, draw distance and
+  the enhanced-view looks; every page keeps the window's width.
+
+### Fixes
+
+- A picture that isn't changing is drawn again after Alt+Enter, a window resize or the window being uncovered.
+
 ## 0.3.0 (2026-09-24)
 
 ### Launcher

@@ -61,6 +61,7 @@ struct GameOptions {
     bool detailMax = true;      // --sprite-detail max / auto
     bool showPosition = false;  // --show-position on / off
     bool classic = false;       // --classic
+    wxString keys;              // --keys: the keys not on their defaults (keys::Argument); empty = none
 };
 
 // Starts the game. On failure returns false and says why in `error`.

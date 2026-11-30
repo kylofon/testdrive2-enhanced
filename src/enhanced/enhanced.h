@@ -55,3 +55,19 @@ void enh_viewer_run(void);            /* runs the viewer until Esc (the stage's 
  * offwater drive off the road (see ENHANCED.md). */
 bool enh_dev_driver(void);
 void enh_dev_steer(void);
+
+/* ---- key bindings (enh_keys.c) ----
+ * A key is an XT set-1 make code, ENH_KEY_GREY = a grey key (sent after an E0 prefix on a real keyboard; the
+ * game gets it without), with the modifiers held with it. */
+#define ENH_KEY_GREY  0x0100
+#define ENH_KEY_SHIFT 0x1000
+#define ENH_KEY_CTRL  0x2000
+#define ENH_KEY_ALT   0x4000
+/* main.c --keys "name=code,...": the actions not on their default keys (code 0 = no key). False if the list
+ * can't be read. Without --keys every key goes to the game as it is. */
+bool enh_keys_parse(const char *spec);
+/* host.c process_events: key x went down / up. Returns -1 to send x as it is, or the number of keys put in
+ * out[] (at most 16; 80h = break, ENH_KEY_GREY to be ignored) to send instead. */
+int enh_key_map(u16 x, bool down, u16 *out);
+void enh_keys_drive(bool on);         /* run_stage: the bindings apply while the car is driven */
+void enh_keys_suspend(bool on);       /* prompts: ... but not to the pause and exit prompts */

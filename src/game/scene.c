@@ -410,6 +410,7 @@ new_life:
     traffic_resync();                                     /* 06c9:5ada */
     enh_life_reset();                                     /* ENH */
     sfx_set_loop(ds_ptr(DS_stream_engine));
+    enh_keys_drive(true);                                 /* ENH: key bindings while driving */
     do {
         host_frame_begin();                               /* PORT: frame pacing */
         snapshot_front();
@@ -427,6 +428,7 @@ new_life:
         draw_instruments();
         draw_steering();
     } while (DSB(DS_run_state) == 0);
+    enh_keys_drive(false);                                /* ENH */
     s8 r = (s8)DSB(DS_run_state);
     DSB(DS_clock_started) = 0;
     if (r > 0) {

@@ -12,6 +12,7 @@
 #include "../codeptr.h"
 #include "../host.h"
 #include "../symbols.h"
+#include "../enhanced/enhanced.h"
 #include "gfx.h"
 #include "input.h"
 #include "res.h"
@@ -87,7 +88,9 @@ void exit_prompt(void)
     box_show(&b, 0x50, 0x58);
     FarPtr fn = kbd_get_getkey_fn();
     kbd_set_getkey_fn(codeptr_far(FN_getkey_raw));
+    enh_keys_suspend(true);                   /* ENH: Y / N as they are, whatever the key bindings */
     u16 k = getkey_wait();
+    enh_keys_suspend(false);
     if (toupper_c((s16)k) == 'Y') {
         kbd_restore();
         timer_restore();
@@ -123,7 +126,9 @@ void pause_prompt(void)
     box_show(&b, 0, 0x58);
     FarPtr fn = kbd_get_getkey_fn();
     kbd_set_getkey_fn(codeptr_far(FN_getkey_raw));         /* keyboard only, no hotkeys */
+    enh_keys_suspend(true);                   /* ENH: any key as it is, whatever the key bindings */
     while (getkey_wait() == 0) host_pump();
+    enh_keys_suspend(false);
     kbd_set_getkey_fn(fn);
     box_close(&b, 0, 0x58);
 }

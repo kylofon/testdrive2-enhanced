@@ -82,6 +82,12 @@ Only `host.c`, `mem.c`, `main.c` and `platform/res.c` (SDL_IOStream file access)
 * `host_set_scan_handler()` delivers XT make/break codes in event order; the input module implements
   the INT 9 handler 06c9:6907 on top of it (key-down table, translation, one-key buffer). Key repeats
   arrive as make codes, like typematic.
+* ENH key bindings (`--keys`, `enhanced/enh_keys.c`): `host.c` passes each key through `enh_key_map` before
+  the scan handler. While `run_stage` drives the car, a key bound to an action is sent as the action's original
+  key (with the modifiers it needs pressed or released around it), an original key whose action moved elsewhere
+  is dropped; the menus and the pause / exit prompts (`enh_keys_suspend`) get the keys unchanged. Grey keys
+  (arrows, Home...) are told from their keypad twins for the bindings only; the game gets them without E0 as
+  before. Without `--keys` nothing is remapped.
 * A connected gamepad is the joystick (`host_joy_read`).
 
 ## Dropped / replaced (mark with `/* PORT: ... */`)
